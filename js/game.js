@@ -520,7 +520,7 @@ function drawStartScreen() {
     ctx.globalAlpha = startFade * 0.85;
     ctx.fillStyle = '#64c8ff';
     ctx.font = `bold ${fs(11)}px Courier New`;
-    ctx.fillText('created by aditya-kloud', cx, h * 0.96);
+    ctx.fillText('created by Aditya Kumar', cx, h * 0.96);
 
     ctx.restore();
 }
@@ -602,7 +602,7 @@ function drawDeadScreen() {
     ctx.fillStyle = '#64c8ff';
     ctx.textAlign = 'center';
     ctx.font = `bold ${fs(11)}px Courier New`;
-    ctx.fillText('created by aditya-kloud', cx, h * 0.96);
+    ctx.fillText('created by Aditya Kumar', cx, h * 0.96);
     ctx.restore();
 }
 
