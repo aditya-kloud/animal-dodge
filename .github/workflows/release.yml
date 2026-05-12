@@ -29,8 +29,8 @@ jobs:
           elif echo "$LABELS" | grep -q '"release:patch"'; then
             echo "bump=patch" >> $GITHUB_OUTPUT
           else
-            echo "::error::No release label found on this PR. Add 'release:patch', 'release:minor', or 'release:major' before merging."
-            exit 1
+            echo "::warning::No release label found. Defaulting to minor bump."
+            echo "bump=minor" >> $GITHUB_OUTPUT
           fi
 
       - name: Bump version and tag

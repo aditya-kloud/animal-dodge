@@ -35,3 +35,20 @@ jobs:
             echo "::error::js/game.js exceeds 150KB (${SIZE} bytes). Consider splitting or minifying."
             exit 1
           fi
+
+  check-description:
+    name: Require PR description
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR body is not empty
+        run: |
+          BODY=$(cat << 'EOF'
+          ${{ github.event.pull_request.body }}
+          EOF
+          )
+          TRIMMED=$(echo "$BODY" | tr -d '[:space:]')
+          if [ -z "$TRIMMED" ]; then
+            echo "::error::PR description is empty. Describe what changed and why."
+            exit 1
+          fi
+          echo "PR description present."
