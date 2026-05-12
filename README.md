@@ -1,6 +1,6 @@
 # Animal Dodge
 
-A mobile-friendly browser arcade game — dodge falling animals, collect power-ups, and survive as long as you can.
+A mobile-friendly browser arcade game — dodge falling animals, collect power-ups, and survive the night.
 
 ---
 
@@ -39,10 +39,13 @@ A mobile-friendly browser arcade game — dodge falling animals, collect power-u
 
 - Unlimited loop — speed and spawn rate increase over time
 - High score saved in browser (localStorage)
+- 3 lives with invincibility frames after each hit
 - Screen shake on collision
 - Boss wave every 30 seconds with fullscreen warning
-- Invincibility frames after getting hit
-- Works on mobile and desktop
+- Night sky background with twinkling stars
+- Uplifting compliment shown after every game over
+- Every 3rd animal targets your position — no corner hiding
+- Works on mobile and desktop, portrait-first layout
 - No dependencies — pure HTML5 Canvas
 
 ---
@@ -56,6 +59,8 @@ animal-dodge/
 │   └── style.css
 ├── js/
 │   └── game.js
+├── data/
+│   └── compliments.json
 └── README.md
 ```
 
