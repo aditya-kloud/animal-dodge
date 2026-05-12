@@ -77,7 +77,7 @@ const BOSS_ANIMALS = [
 
 const POWERUPS_DEF = [
     { emoji: '⭐', type: 'star',   label: 'SCORE ×2', duration: 6, color: '#ffd700', size: 38 },
-    { emoji: '🛡️', type: 'shield', label: 'SHIELD',   duration: 5, color: '#4499ff', size: 38 },
+    { emoji: '🛡️', type: 'shield', label: 'SHIELD',   duration: 10, color: '#4499ff', size: 38 },
     { emoji: '❄️', type: 'freeze', label: 'FREEZE',   duration: 5, color: '#88eeff', size: 38 },
     { emoji: '💥', type: 'blast',  label: 'BLAST',    duration: 0, color: '#ffaa33', size: 38 },
 ];
@@ -519,6 +519,11 @@ function drawStartScreen() {
         ctx.fillText(`Best: ${highScore}`, cx, h * 0.89);
     }
 
+    ctx.globalAlpha = startFade * 0.35;
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `${fs(11)}px Courier New`;
+    ctx.fillText('created by Aditya Kumar', cx, h * 0.96);
+
     ctx.restore();
 }
 
@@ -592,6 +597,14 @@ function drawDeadScreen() {
     ctx.fillStyle = '#64c8ff';
     ctx.font = `bold ${fs(26)}px Courier New`;
     ctx.fillText('TAP ANYWHERE', cx, h * 0.84);
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = 0.35;
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.font = `${fs(11)}px Courier New`;
+    ctx.fillText('created by aditya-kloud', cx, h * 0.96);
     ctx.restore();
 }
 
@@ -683,7 +696,6 @@ function update(dt) {
 
         if (checkCollision(obs)) {
             if (powers.shield > 0) {
-                powers.shield = 0;
                 spawnParticles(obs.x, obs.y, '#4499ff');
                 triggerShake(5, 0.2);
                 return false;
