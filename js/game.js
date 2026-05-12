@@ -490,18 +490,16 @@ function drawStartScreen() {
 
     ctx.fillStyle = '#64c8ff';
     ctx.font = `bold ${fs(46)}px Courier New`;
-    ctx.fillText('DODGE &', cx, h * 0.17);
-    ctx.fillText('SURVIVE', cx, h * 0.25);
+    ctx.fillText('ANIMAL', cx, h * 0.17);
+    ctx.fillText('DODGE', cx, h * 0.25);
 
-    ctx.font = `${fs(44)}px serif`;
-    ctx.fillText('🦋   🐘   🐋', cx, h * 0.37);
+    ctx.font = `${fs(36)}px serif`;
+    ctx.fillText('🦋  🐦  🐇  🐱  🐝', cx, h * 0.37);
+    ctx.fillText('🐘  🦛  🐊  🐋  🦣', cx, h * 0.46);
 
-    ctx.font = `${fs(38)}px serif`;
-    ctx.fillText('⭐   🛡️   ❄️   💥', cx, h * 0.48);
-
-    ctx.fillStyle = '#888888';
-    ctx.font = `${fs(13)}px Courier New`;
-    ctx.fillText('Dodge animals  ·  Collect power-ups', cx, h * 0.57);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `bold ${fs(14)}px Courier New`;
+    ctx.fillText('Survive the animal stampede!', cx, h * 0.57);
 
     ctx.font = `${fs(24)}px serif`;
     ctx.fillText('❤️  ❤️  ❤️', cx, h * 0.65);
@@ -519,10 +517,10 @@ function drawStartScreen() {
         ctx.fillText(`Best: ${highScore}`, cx, h * 0.89);
     }
 
-    ctx.globalAlpha = startFade * 0.35;
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `${fs(11)}px Courier New`;
-    ctx.fillText('created by Aditya Kumar', cx, h * 0.96);
+    ctx.globalAlpha = startFade * 0.85;
+    ctx.fillStyle = '#64c8ff';
+    ctx.font = `bold ${fs(11)}px Courier New`;
+    ctx.fillText('created by aditya-kloud', cx, h * 0.96);
 
     ctx.restore();
 }
@@ -600,10 +598,10 @@ function drawDeadScreen() {
     ctx.restore();
 
     ctx.save();
-    ctx.globalAlpha = 0.35;
-    ctx.fillStyle = '#ffffff';
+    ctx.globalAlpha = 0.85;
+    ctx.fillStyle = '#64c8ff';
     ctx.textAlign = 'center';
-    ctx.font = `${fs(11)}px Courier New`;
+    ctx.font = `bold ${fs(11)}px Courier New`;
     ctx.fillText('created by aditya-kloud', cx, h * 0.96);
     ctx.restore();
 }
