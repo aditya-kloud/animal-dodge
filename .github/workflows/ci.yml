@@ -1,0 +1,54 @@
+name: CI Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  json-lint:
+    name: Validate JSON files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check compliments.json
+        run: python -m json.tool data/compliments.json > /dev/null
+
+  js-syntax:
+    name: JS syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check game.js syntax
+        run: node --check js/game.js
+
+  file-size:
+    name: File size guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check js/game.js is under 150KB
+        run: |
+          SIZE=$(wc -c < js/game.js)
+          echo "game.js is ${SIZE} bytes"
+          if [ "$SIZE" -gt 153600 ]; then
+            echo "::error::js/game.js exceeds 150KB (${SIZE} bytes). Consider splitting or minifying."
+            exit 1
+          fi
+
+  check-description:
+    name: Require PR description
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR body is not empty
+        run: |
+          BODY=$(cat << 'EOF'
+          ${{ github.event.pull_request.body }}
+          EOF
+          )
+          TRIMMED=$(echo "$BODY" | tr -d '[:space:]')
+          if [ -z "$TRIMMED" ]; then
+            echo "::error::PR description is empty. Describe what changed and why."
+            exit 1
+          fi
+          echo "PR description present."
