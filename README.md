@@ -29,7 +29,7 @@ A mobile-friendly browser arcade game — dodge falling animals, collect power-u
 | Icon | Effect | Duration |
 |------|--------|----------|
 | ⭐ | Score ×2 | 6s |
-| 🛡️ | Shield — absorbs one hit | 5s |
+| 🛡️ | Shield — ram through and destroy animals | 10s |
 | ❄️ | Freeze — all animals slow to a crawl | 5s |
 | 💥 | Blast — clears every animal on screen | Instant |
 
